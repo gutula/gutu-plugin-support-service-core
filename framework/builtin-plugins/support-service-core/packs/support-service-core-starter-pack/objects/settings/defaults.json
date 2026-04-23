@@ -1,0 +1,9 @@
+{
+  "workspace": "support",
+  "route": "/admin/business/support",
+  "pageTitle": "Support Control Room",
+  "defaultRecordState": "draft",
+  "defaultApprovalState": "pending",
+  "defaultPostingState": "unposted",
+  "defaultFulfillmentState": "none"
+}

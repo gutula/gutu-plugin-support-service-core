@@ -1,0 +1,9 @@
+{
+  "workflowId": "support-service-lifecycle",
+  "actors": [
+    "agent",
+    "dispatcher",
+    "service-lead"
+  ],
+  "description": "Open, assign, dispatch, resolve, bill, and close service operations."
+}

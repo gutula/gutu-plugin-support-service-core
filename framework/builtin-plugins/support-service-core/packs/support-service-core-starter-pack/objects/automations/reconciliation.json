@@ -1,0 +1,11 @@
+{
+  "automationId": "support-service-core.reconciliation.default",
+  "trigger": "exception-record-opened",
+  "action": "support.reconciliation.run",
+  "queues": [
+    "sla-breach-review",
+    "reopen-review",
+    "spare-parts-request-backlog",
+    "warranty-eligibility-review"
+  ]
+}

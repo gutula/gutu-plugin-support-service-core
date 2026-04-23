@@ -1,0 +1,26 @@
+{
+  "packageId": "support-service-core",
+  "packName": "support-service-core-starter-pack",
+  "expectedActions": [
+    "support.tickets.create",
+    "support.service-orders.dispatch",
+    "support.billing.request"
+  ],
+  "expectedResources": [
+    "support.tickets",
+    "support.service-orders",
+    "support.sla-state"
+  ],
+  "expectedReports": [
+    "Issue Summary",
+    "SLA Breach Dashboard",
+    "Warranty Claim Status",
+    "Service Billing Backlog"
+  ],
+  "expectedExceptionQueues": [
+    "sla-breach-review",
+    "reopen-review",
+    "spare-parts-request-backlog",
+    "warranty-eligibility-review"
+  ]
+}

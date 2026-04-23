@@ -1,0 +1,21 @@
+{
+  "pluginId": "support-service-core",
+  "reports": [
+    "Issue Summary",
+    "SLA Breach Dashboard",
+    "Warranty Claim Status",
+    "Service Billing Backlog"
+  ],
+  "exceptionQueues": [
+    "sla-breach-review",
+    "reopen-review",
+    "spare-parts-request-backlog",
+    "warranty-eligibility-review"
+  ],
+  "operationalScenarios": [
+    "ticket-intake",
+    "triage-to-service-order",
+    "warranty-validation",
+    "service-to-bill"
+  ]
+}
