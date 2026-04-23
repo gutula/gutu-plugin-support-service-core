@@ -54,6 +54,11 @@ Owns ticket, service-order, and SLA state so service operations remain explicit 
 | Field | Value |
 | --- | --- |
 | Depends On | `auth-core`, `org-tenant-core`, `role-policy-core`, `audit-core`, `workflow-core`, `party-relationships-core`, `traceability-core` |
+| Recommended Plugins | `contracts-core`, `business-portals-core` |
+| Capability Enhancing | `inventory-core`, `assets-core`, `field-service-core`, `ai-assist-core` |
+| Integration Only | None |
+| Suggested Packs | `sector-ecommerce`, `sector-education`, `sector-financial-services-compliance`, `sector-healthcare`, `sector-nonprofit`, `sector-professional-services` |
+| Standalone Supported | Yes |
 | Requested Capabilities | `ui.register.admin`, `api.rest.mount`, `data.write.support`, `events.publish.support` |
 | Provides Capabilities | `support.tickets`, `support.service-orders`, `support.sla-state` |
 | Owns Data | `support.tickets`, `support.service-orders`, `support.sla-state`, `support.billing-requests` |

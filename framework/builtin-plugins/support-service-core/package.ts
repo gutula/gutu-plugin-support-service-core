@@ -60,9 +60,65 @@ export default definePackage({
       "packageId": "traceability-core",
       "class": "required",
       "rationale": "Required for Support & Service Core to keep its boundary governed and explicit."
+    },
+    {
+      "packageId": "contracts-core",
+      "class": "optional",
+      "rationale": "Recommended with Support & Service Core for smoother production adoption and operator experience."
+    },
+    {
+      "packageId": "business-portals-core",
+      "class": "optional",
+      "rationale": "Recommended with Support & Service Core for smoother production adoption and operator experience."
+    },
+    {
+      "packageId": "inventory-core",
+      "class": "capability-enhancing",
+      "rationale": "Improves Support & Service Core with deeper downstream automation, visibility, or workflow coverage."
+    },
+    {
+      "packageId": "assets-core",
+      "class": "capability-enhancing",
+      "rationale": "Improves Support & Service Core with deeper downstream automation, visibility, or workflow coverage."
+    },
+    {
+      "packageId": "field-service-core",
+      "class": "capability-enhancing",
+      "rationale": "Improves Support & Service Core with deeper downstream automation, visibility, or workflow coverage."
+    },
+    {
+      "packageId": "ai-assist-core",
+      "class": "capability-enhancing",
+      "rationale": "Improves Support & Service Core with deeper downstream automation, visibility, or workflow coverage."
     }
   ],
-  "optionalWith": [],
+  "recommendedPlugins": [
+    "contracts-core",
+    "business-portals-core"
+  ],
+  "capabilityEnhancingPlugins": [
+    "inventory-core",
+    "assets-core",
+    "field-service-core",
+    "ai-assist-core"
+  ],
+  "integrationOnlyPlugins": [],
+  "suggestedPacks": [
+    "sector-ecommerce",
+    "sector-education",
+    "sector-financial-services-compliance",
+    "sector-healthcare",
+    "sector-nonprofit",
+    "sector-professional-services"
+  ],
+  "standaloneSupported": true,
+  "installNotes": [
+    "Can serve as the ticketing truth alone, but entitlements, portals, and field execution become much smoother once the recommended plugins are present."
+  ],
+  "optionalWith": [
+    "contracts-core",
+    "business-portals-core"
+  ],
   "conflictsWith": [],
   "providesCapabilities": [
     "support.tickets",

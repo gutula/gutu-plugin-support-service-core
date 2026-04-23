@@ -9,6 +9,26 @@
     "party-relationships-core",
     "traceability-core"
   ],
+  "recommendedPlugins": [
+    "contracts-core",
+    "business-portals-core"
+  ],
+  "capabilityEnhancingPlugins": [
+    "inventory-core",
+    "assets-core",
+    "field-service-core",
+    "ai-assist-core"
+  ],
+  "integrationOnlyPlugins": [],
+  "suggestedPacks": [
+    "sector-ecommerce",
+    "sector-education",
+    "sector-financial-services-compliance",
+    "sector-healthcare",
+    "sector-nonprofit",
+    "sector-professional-services"
+  ],
+  "standaloneSupported": true,
   "requiredCapabilities": [
     "ui.register.admin",
     "api.rest.mount",

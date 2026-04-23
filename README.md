@@ -61,11 +61,26 @@ This tier is justified because unit coverage exists, contract coverage exists, i
 | Manifest ID | `support-service-core` |
 | Repo | [gutu-plugin-support-service-core](https://github.com/gutula/gutu-plugin-support-service-core) |
 | Depends On | `auth-core`, `org-tenant-core`, `role-policy-core`, `audit-core`, `workflow-core`, `party-relationships-core`, `traceability-core` |
+| Recommended Plugins | `contracts-core`, `business-portals-core` |
+| Capability Enhancing | `inventory-core`, `assets-core`, `field-service-core`, `ai-assist-core` |
+| Integration Only | None |
+| Suggested Packs | `sector-ecommerce`, `sector-education`, `sector-financial-services-compliance`, `sector-healthcare`, `sector-nonprofit`, `sector-professional-services` |
+| Standalone Supported | Yes |
 | Requested Capabilities | `ui.register.admin`, `api.rest.mount`, `data.write.support`, `events.publish.support` |
 | Provided Capabilities | `support.tickets`, `support.service-orders`, `support.sla-state` |
 | Runtime | bun>=1.3.12 |
 | Database | postgres, sqlite |
 | Integration Model | Actions+Resources+Jobs+Workflows+UI |
+
+## Installation Guidance
+
+- Required plugins: `auth-core`, `org-tenant-core`, `role-policy-core`, `audit-core`, `workflow-core`, `party-relationships-core`, `traceability-core`
+- Recommended plugins: `contracts-core`, `business-portals-core`
+- Capability-enhancing plugins: `inventory-core`, `assets-core`, `field-service-core`, `ai-assist-core`
+- Integration-only plugins: none
+- Suggested packs: `sector-ecommerce`, `sector-education`, `sector-financial-services-compliance`, `sector-healthcare`, `sector-nonprofit`, `sector-professional-services`
+- Standalone supported: yes
+- Can serve as the ticketing truth alone, but entitlements, portals, and field execution become much smoother once the recommended plugins are present.
 
 ## Capability Matrix
 
