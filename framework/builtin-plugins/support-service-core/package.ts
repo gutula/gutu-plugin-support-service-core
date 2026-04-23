@@ -85,7 +85,11 @@ export default definePackage({
   "publicCommands": [
     "support.tickets.create",
     "support.service-orders.dispatch",
-    "support.billing.request"
+    "support.billing.request",
+    "support.tickets.hold",
+    "support.tickets.release",
+    "support.tickets.amend",
+    "support.tickets.reverse"
   ],
   "publicQueries": [
     "support.queue-summary",

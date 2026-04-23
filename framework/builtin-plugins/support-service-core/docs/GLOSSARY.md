@@ -9,6 +9,10 @@
 | support.tickets.create | Create Support Ticket |
 | support.service-orders.dispatch | Dispatch Service Order |
 | support.billing.request | Request Service Billing |
+| support.tickets.hold | Place Record On Hold |
+| support.tickets.release | Release Record Hold |
+| support.tickets.amend | Amend Record |
+| support.tickets.reverse | Reverse Record |
 | support.projections.refresh | Job definition queued on `support-projections`. |
 | support.reconciliation.run | Job definition queued on `support-reconciliation`. |
 | support-service-lifecycle | Open, assign, dispatch, resolve, bill, and close service operations. |

@@ -4,7 +4,7 @@
 
 ## Shipped Now
 
-- Exports 3 governed actions: `support.tickets.create`, `support.service-orders.dispatch`, `support.billing.request`.
+- Exports 7 governed actions: `support.tickets.create`, `support.service-orders.dispatch`, `support.billing.request`, `support.tickets.hold`, `support.tickets.release`, `support.tickets.amend`, `support.tickets.reverse`.
 - Owns 3 resource contracts: `support.tickets`, `support.service-orders`, `support.sla-state`.
 - Publishes 2 job definitions with explicit queue and retry policy metadata.
 - Publishes 1 workflow definition with state-machine descriptions and mandatory steps.
@@ -18,7 +18,7 @@
 
 ## Current Gaps
 
-- Repo-local documentation verification entrypoints were missing before this pass and need to stay green as the repo evolves.
+- No additional gaps were identified beyond the plugin’s stated non-goals.
 
 ## Recommended Next
 

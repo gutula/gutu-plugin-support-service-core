@@ -26,7 +26,7 @@ Tickets, service execution posture, SLA state, entitlement-friendly routing, and
 
 Owns ticket, service-order, and SLA state so service operations remain explicit and auditable across intake, execution, and billing readiness.
 
-- Exports 3 governed actions: `support.tickets.create`, `support.service-orders.dispatch`, `support.billing.request`.
+- Exports 7 governed actions: `support.tickets.create`, `support.service-orders.dispatch`, `support.billing.request`, `support.tickets.hold`, `support.tickets.release`, `support.tickets.amend`, `support.tickets.reverse`.
 - Owns 3 resource contracts: `support.tickets`, `support.service-orders`, `support.sla-state`.
 - Publishes 2 job definitions with explicit queue and retry policy metadata.
 - Publishes 1 workflow definition with state-machine descriptions and mandatory steps.
@@ -71,7 +71,7 @@ This tier is justified because unit coverage exists, contract coverage exists, i
 
 | Surface | Count | Details |
 | --- | --- | --- |
-| Actions | 3 | `support.tickets.create`, `support.service-orders.dispatch`, `support.billing.request` |
+| Actions | 7 | `support.tickets.create`, `support.service-orders.dispatch`, `support.billing.request`, `support.tickets.hold`, `support.tickets.release`, `support.tickets.amend`, `support.tickets.reverse` |
 | Resources | 3 | `support.tickets`, `support.service-orders`, `support.sla-state` |
 | Jobs | 2 | `support.projections.refresh`, `support.reconciliation.run` |
 | Workflows | 1 | `support-service-lifecycle` |
@@ -96,10 +96,10 @@ bun run docs:check
 ```
 
 ```ts
-import { manifest, createPrimaryRecordAction, BusinessPrimaryResource, jobDefinitions, workflowDefinitions, adminContributions, uiSurface } from "@plugins/support-service-core";
+import { manifest, createSupportTicketAction, BusinessPrimaryResource, jobDefinitions, workflowDefinitions, adminContributions, uiSurface } from "@plugins/support-service-core";
 
 console.log(manifest.id);
-console.log(createPrimaryRecordAction.id);
+console.log(createSupportTicketAction.id);
 console.log(BusinessPrimaryResource.id);
 ```
 

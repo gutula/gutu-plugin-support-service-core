@@ -71,6 +71,10 @@ Owns ticket, service-order, and SLA state so service operations remain explicit 
 | Action | `support.tickets.create` | Permission: `support.tickets.write` | Create Support Ticket<br>Idempotent<br>Audited |
 | Action | `support.service-orders.dispatch` | Permission: `support.service-orders.write` | Dispatch Service Order<br>Non-idempotent<br>Audited |
 | Action | `support.billing.request` | Permission: `support.billing.request` | Request Service Billing<br>Non-idempotent<br>Audited |
+| Action | `support.tickets.hold` | Permission: `support.tickets.write` | Place Record On Hold<br>Non-idempotent<br>Audited |
+| Action | `support.tickets.release` | Permission: `support.tickets.write` | Release Record Hold<br>Non-idempotent<br>Audited |
+| Action | `support.tickets.amend` | Permission: `support.tickets.write` | Amend Record<br>Non-idempotent<br>Audited |
+| Action | `support.tickets.reverse` | Permission: `support.tickets.write` | Reverse Record<br>Non-idempotent<br>Audited |
 | Resource | `support.tickets` | Portal disabled | Ticket intake, triage, and resolution records.<br>Purpose: Own customer issue truth without hiding execution state in email-only workflows.<br>Admin auto-CRUD enabled<br>Fields: `title`, `recordState`, `approvalState`, `postingState`, `fulfillmentState`, `updatedAt` |
 | Resource | `support.service-orders` | Portal disabled | Dispatchable service tasks and field or back-office execution records.<br>Purpose: Track service execution separately from intake and billing boundaries.<br>Admin auto-CRUD enabled<br>Fields: `label`, `status`, `requestedAction`, `updatedAt` |
 | Resource | `support.sla-state` | Portal disabled | SLA timers, breach posture, and escalation-friendly service state.<br>Purpose: Make service timing and breach management explicit and auditable.<br>Admin auto-CRUD enabled<br>Fields: `severity`, `status`, `reasonCode`, `updatedAt` |
@@ -156,11 +160,11 @@ stateDiagram-v2
 ### 1. Host wiring
 
 ```ts
-import { manifest, createPrimaryRecordAction, BusinessPrimaryResource, jobDefinitions, workflowDefinitions, adminContributions, uiSurface } from "@plugins/support-service-core";
+import { manifest, createSupportTicketAction, BusinessPrimaryResource, jobDefinitions, workflowDefinitions, adminContributions, uiSurface } from "@plugins/support-service-core";
 
 export const pluginSurface = {
   manifest,
-  createPrimaryRecordAction,
+  createSupportTicketAction,
   BusinessPrimaryResource,
   jobDefinitions,
   workflowDefinitions,
@@ -174,10 +178,10 @@ Use this pattern when your host needs to register the plugin’s declared export
 ### 2. Action-first orchestration
 
 ```ts
-import { manifest, createPrimaryRecordAction } from "@plugins/support-service-core";
+import { manifest, createSupportTicketAction } from "@plugins/support-service-core";
 
 console.log("plugin", manifest.id);
-console.log("action", createPrimaryRecordAction.id);
+console.log("action", createSupportTicketAction.id);
 ```
 
 - Prefer action IDs as the stable integration boundary.
@@ -219,7 +223,7 @@ console.log("action", createPrimaryRecordAction.id);
 
 ### Current truth
 
-- Exports 3 governed actions: `support.tickets.create`, `support.service-orders.dispatch`, `support.billing.request`.
+- Exports 7 governed actions: `support.tickets.create`, `support.service-orders.dispatch`, `support.billing.request`, `support.tickets.hold`, `support.tickets.release`, `support.tickets.amend`, `support.tickets.reverse`.
 - Owns 3 resource contracts: `support.tickets`, `support.service-orders`, `support.sla-state`.
 - Publishes 2 job definitions with explicit queue and retry policy metadata.
 - Publishes 1 workflow definition with state-machine descriptions and mandatory steps.
@@ -233,7 +237,7 @@ console.log("action", createPrimaryRecordAction.id);
 
 ### Current gaps
 
-- Repo-local documentation verification entrypoints were missing before this pass and need to stay green as the repo evolves.
+- No extra gaps were discovered beyond the plugin’s declared boundaries.
 
 ### Recommended next
 

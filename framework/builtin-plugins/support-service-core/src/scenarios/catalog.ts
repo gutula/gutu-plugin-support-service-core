@@ -6,7 +6,11 @@ export const scenarioDefinitions = [
     "actionIds": [
       "support.tickets.create",
       "support.service-orders.dispatch",
-      "support.billing.request"
+      "support.billing.request",
+      "support.tickets.hold",
+      "support.tickets.release",
+      "support.tickets.amend",
+      "support.tickets.reverse"
     ],
     "downstreamTargets": {
       "create": [],
@@ -26,7 +30,11 @@ export const scenarioDefinitions = [
     "actionIds": [
       "support.tickets.create",
       "support.service-orders.dispatch",
-      "support.billing.request"
+      "support.billing.request",
+      "support.tickets.hold",
+      "support.tickets.release",
+      "support.tickets.amend",
+      "support.tickets.reverse"
     ],
     "downstreamTargets": {
       "create": [],
@@ -46,7 +54,11 @@ export const scenarioDefinitions = [
     "actionIds": [
       "support.tickets.create",
       "support.service-orders.dispatch",
-      "support.billing.request"
+      "support.billing.request",
+      "support.tickets.hold",
+      "support.tickets.release",
+      "support.tickets.amend",
+      "support.tickets.reverse"
     ],
     "downstreamTargets": {
       "create": [],
@@ -66,7 +78,11 @@ export const scenarioDefinitions = [
     "actionIds": [
       "support.tickets.create",
       "support.service-orders.dispatch",
-      "support.billing.request"
+      "support.billing.request",
+      "support.tickets.hold",
+      "support.tickets.release",
+      "support.tickets.amend",
+      "support.tickets.reverse"
     ],
     "downstreamTargets": {
       "create": [],
